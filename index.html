@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>И-ti в курсе</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --primary-color: #1E3A5F;
+    --primary-light: #2C5A8C;
+    --secondary-color: #F4C542;
+    --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --light-bg: #F0F4F8;
+    --dark-text: #1A2C3E;
+    --gray-text: #5A6874;
+    --white: #FFFFFF;
+    --shadow-sm: 0 8px 20px rgba(0,0,0,0.05);
+    --shadow-md: 0 12px 28px rgba(0,0,0,0.08);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.1);
+    --blur-bg: rgba(255,255,255,0.65);
+    --pain-bg: #FFF9F0;
+    --pain-border: #FFE0A3;
+  }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(145deg, #E8EEF5 0%, #D9E2EC 100%);
+    color: var(--dark-text);
+    line-height: 1.5;
+  }
+
+  /* ========== ШАПКА (Блок 1) ========== */
+  .top-bar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0F2B45 100%);
+    color: white;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 10;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.12);
+    padding: 6px 18px 6px 14px;
+    border-radius: 60px;
+    transition: all 0.2s;
+  }
+
+  .logo-area:hover {
+    transform: scale(1.02);
+    background: rgba(255,255,255,0.2);
+  }
+
+  .logo-icon {
+    background: linear-gradient(145deg, var(--secondary-color), #FFD166);
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .logo-text {
+    font-weight: 700;
+    font-size: 1.35rem;
+    background: linear-gradient(135deg, #ffffff, #FFE6A3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .logo-text span { color: var(--secondary-color); background: none; }
+
+  .cta-header {
+    background: var(--secondary-color);
+    border: none;
+    padding: 8px 28px;
+    border-radius: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: all 0.2s;
+  }
+
+  .cta-header:hover {
+    transform: scale(1.02);
+    background: #ffd966;
+  }
+
+  .hero {
+    background: linear-gradient(120deg, #ffffff 0%, #F0F4FA 100%);
+    padding: 70px 40px 80px;
+    text-align: center;
+    margin: 30px 30px 0 30px;
+    border-radius: 48px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--primary-light));
+    border-radius: 50px;
+    z-index: -1;
+    opacity: 0.3;
+    filter: blur(8px);
+    transition: opacity 0.4s ease;
+  }
+
+  .hero:hover::before {
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-color), #296b9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 16px;
+  }
+
+  .hero .highlight { color: var(--secondary-color); background: none; }
+  .hero-sub { font-size: 1.3rem; color: var(--gray-text); max-width: 700px; margin: 0 auto 30px; }
+  .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 42px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 48px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn-secondary {
+    background: white;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 12px 32px;
+    font-weight: 600;
+    border-radius: 48px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(30, 58, 95, 0.05); transform: translateY(-2px); }
+
+  /* Общие стили секций с градиентной рамкой */
+  .section-container {
+    margin: 40px 30px;
+    border-radius: 48px;
+    background: var(--blur-bg);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .section-container::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--primary-light));
+    border-radius: 50px;
+    z-index: -1;
+    opacity: 0.2;
+    filter: blur(10px);
+    transition: opacity 0.5s ease;
+  }
+
+  .section-container:hover::before {
+    opacity: 0.5;
+  }
+
+  .section-inner { padding: 60px 40px; }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    font-weight: 700;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    margin: 15px auto 0;
+    border-radius: 4px;
+  }
+
+  /* Сетки */
+  .grid-auto {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .grid-auto > * { flex: 1; min-width: 260px; max-width: 360px; }
+
+  /* ========== УНИВЕРСАЛЬНЫЙ ЭФФЕКТ ДЛЯ ВСЕХ КАРТОЧЕК ========== */
+  .card, .pain-card, .benefit-card, .module-card, .expert-card, .testimonial, .price-card, .guarantee-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    position: relative;
+    animation: fadeInUp 0.6s ease backwards;
+    cursor: pointer;
+  }
+
+  /* Анимация появления */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Задержки для карточек */
+  .grid-auto > *:nth-child(1) { animation-delay: 0.1s; }
+  .grid-auto > *:nth-child(2) { animation-delay: 0.2s; }
+  .grid-auto > *:nth-child(3) { animation-delay: 0.3s; }
+  .grid-auto > *:nth-child(4) { animation-delay: 0.4s; }
+  .grid-auto > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* Градиентная рамка при наведении */
+  .card::before, .pain-card::before, .benefit-card::before, .module-card::before, 
+  .expert-card::before, .testimonial::before, .price-card::before, .guarantee-card::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--primary-light));
+    border-radius: 27px;
+    z-index: -1;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.5s ease;
+  }
+
+  .card:hover::before, .pain-card:hover::before, .benefit-card:hover::before, 
+  .module-card:hover::before, .expert-card:hover::before, .testimonial:hover::before, 
+  .price-card:hover::before, .guarantee-card:hover::before {
+    opacity: 0.35;
+  }
+
+  .card:hover, .pain-card:hover, .benefit-card:hover, .module-card:hover, 
+  .expert-card:hover, .testimonial:hover, .price-card:hover, .guarantee-card:hover {
+    transform: translateY(-12px);
+    border-color: transparent;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.12);
+  }
+
+  .card-icon { font-size: 56px; margin-bottom: 20px; display: inline-block; transition: transform 0.3s ease; }
+  .card:hover .card-icon { transform: scale(1.08); }
+  .card-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; color: var(--primary-color); }
+  .card-desc { color: var(--gray-text); line-height: 1.6; }
+
+  /* Блок 2: Проблемы */
+  .pain-card { text-align: left; background: var(--pain-bg); border-left: 6px solid var(--secondary-color); }
+  .pain-text { font-style: italic; font-size: 1.1rem; margin-bottom: 12px; font-weight: 500; }
+
+  /* Блок 3: Мост от боли к решению */
+  .solution-link { margin-top: 20px; padding-top: 16px; border-top: 2px dashed var(--pain-border); font-weight: 600; color: var(--primary-color); }
+  .solution-link span { background: var(--secondary-color); padding: 4px 12px; border-radius: 40px; font-size: 0.85rem; display: inline-block; margin-bottom: 10px; }
+
+  /* Блок 4: Выгоды */
+  .benefit-highlight { font-size: 2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 8px; }
+  .benefit-card { text-align: left; }
+
+  /* Блок 5: Программа */
+  .module-card { text-align: left; }
+  .module-hours { font-size: 0.85rem; color: var(--gray-text); margin-bottom: 12px; font-weight: 600; }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .skill-tag { background: #f0f2f8; padding: 5px 12px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; color: var(--primary-color); transition: all 0.2s; }
+  .module-card:hover .skill-tag { background: #fff0cf; }
+
+  /* Блок 6: Эксперты */
+  .expert-card { text-align: left; }
+  .expert-photo {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(145deg, #d9e2ec, #cbd5e1);
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    transition: all 0.3s;
+  }
+  .expert-card:hover .expert-photo { transform: scale(1.05); background: linear-gradient(145deg, #cbd5e1, #b8c4d0); }
+  .expert-title { font-weight: 700; color: var(--secondary-color); margin: 8px 0; }
+  .expert-achievement { font-size: 0.9rem; background: #F0F4FA; padding: 8px 12px; border-radius: 16px; margin-top: 12px; }
+
+  /* Блок 7: Отзывы */
+  .testimonial { text-align: left; }
+  .testimonial-stars { font-size: 28px; margin-bottom: 12px; color: var(--secondary-color); }
+  .testimonial-before { font-style: italic; color: var(--gray-text); font-size: 0.85rem; margin-bottom: 8px; }
+  .testimonial-result { font-weight: 700; color: var(--primary-color); margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; }
+
+  /* Блок 8: Тарифы */
+  .price-card.popular { border: 2px solid var(--secondary-color); transform: scale(1.02); }
+  .price-card.popular:hover { transform: translateY(-12px) scale(1.02); }
+  .price-name { font-size: 1.8rem; font-weight: 700; }
+  .price-value { font-size: 2.2rem; font-weight: 800; color: var(--primary-color); margin: 20px 0; }
+  .price-features { list-style: none; margin: 24px 0; text-align: left; }
+  .price-features li { padding: 8px 0; border-bottom: 1px solid #eee; }
+  .price-btn {
+    background: var(--primary-color);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 48px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .price-btn:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+  /* Блок 9: Гарантии */
+  .guarantee-card { text-align: left; background: #F0F7FF; }
+  .guarantee-icon { font-size: 40px; margin-bottom: 12px; }
+
+  /* Блок 10: Финальный CTA с градиентом */
+  .final-cta {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0F2B45 100%);
+    color: white;
+    margin: 0 30px 40px 30px;
+    border-radius: 48px;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-light), var(--secondary-color));
+    border-radius: 50px;
+    z-index: -1;
+    opacity: 0.3;
+    filter: blur(10px);
+    transition: opacity 0.4s ease;
+  }
+  .final-cta:hover::before { opacity: 0.7; }
+  .form-group { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+  .form-group input { flex: 2; padding: 15px 20px; border-radius: 60px; border: none; font-size: 1rem; min-width: 220px; outline: none; transition: all 0.2s; }
+  .form-group input:focus { box-shadow: 0 0 0 3px var(--secondary-color); }
+  .form-group button { background: var(--secondary-color); border: none; padding: 15px 32px; font-weight: 700; border-radius: 60px; cursor: pointer; color: var(--primary-color); transition: all 0.2s; }
+  .form-group button:hover { transform: translateY(-2px); background: #ffd966; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+  /* Блок 11: Футер */
+  .footer {
+    background: #111c2c;
+    color: #aaa;
+    padding: 35px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  .footer a { color: var(--secondary-color); text-decoration: none; margin: 0 8px; }
+  .footer a:hover { text-decoration: underline; }
+
+  /* Модальное окно */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .modal-card {
+    background: white;
+    max-width: 420px;
+    width: 90%;
+    padding: 35px;
+    border-radius: 32px;
+    text-align: center;
+    position: relative;
+  }
+  .modal-card::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--primary-light));
+    border-radius: 35px;
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(6px);
+  }
+  .modal-card input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 40px; border: 1px solid #ddd; outline: none; }
+  .modal-card input:focus { border-color: var(--secondary-color); }
+  .close-modal { margin-top: 20px; background: #e2e6ea; border: none; padding: 10px 24px; border-radius: 40px; cursor: pointer; transition: all 0.2s; }
+  .close-modal:hover { background: #d0d4d8; }
+
+  @media (max-width: 760px) {
+    .hero { margin: 15px; padding: 40px 20px; }
+    .section-container { margin: 20px 15px; }
+    .section-inner { padding: 40px 20px; }
+    .hero h1 { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+    .final-cta { margin: 0 15px 30px 15px; padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- БЛОК 1: ШАПКА / HERO SECTION -->
+<div class="top-bar">
+  <div class="logo-area" id="logoArea">
+    <div class="logo-icon">И</div>
+    <div class="logo-text">-<span>ti</span> в курсе</div>
+  </div>
+  <div><button class="cta-header" id="headerCtaBtn">📞 Получить консультацию</button></div>
+</div>
+
+<div class="hero">
+  <h1>Стань <span class="highlight">Аналитиком данных</span> с нуля за 6 месяцев</h1>
+  <div class="hero-sub">Для менеджеров, маркетологов и всех, кто устал от Excel и хочет зарабатывать от 150 000 ₽ в IT</div>
+  <div class="hero-buttons">
+    <button class="btn-primary" id="heroEnrollBtn">🎯 Записаться на курс</button>
+    <button class="btn-secondary" id="scrollProgramBtn">📖 Смотреть программу</button>
+  </div>
+  <p style="margin-top: 32px;">✅ Диплом гос. образца • ✅ Стажировка • ✅ Трудоустройство</p>
+</div>
+
+<!-- БЛОК 2: ПРОБЛЕМЫ ЦЕЛЕВОЙ АУДИТОРИИ -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Узнаёте себя?</h2>
+    <div class="grid-auto">
+      <div class="pain-card">
+        <div class="card-icon">😩</div>
+        <div class="pain-text">«Вы часами сводите таблицы в Excel, но каждое собеседование требует SQL и Python?»</div>
+        <div class="card-desc">Рынок изменился — без работы с базами данных и визуализации вас не рассматривают.</div>
+      </div>
+      <div class="pain-card">
+        <div class="card-icon">📉</div>
+        <div class="pain-text">«Ваш рост зарплаты остановился два года назад, а новые обязанности требуют работы с большими данными?»</div>
+        <div class="card-desc">Потолок в нынешней роли, а чтобы пройти дальше — нужно освоить аналитику.</div>
+      </div>
+      <div class="pain-card">
+        <div class="card-icon">🎓</div>
+        <div class="pain-text">«Вы купили 5 курсов на Stepik, но в голове каша: нет системы и реального портфолио?»</div>
+        <div class="card-desc">Фрагментарные знания не дают оффера — работодателю нужны проекты, а не сертификаты.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 3: МОСТ ОТ БОЛИ К РЕШЕНИЮ -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Превращаем каждую боль в конкретный модуль</h2>
+    <div class="grid-auto">
+      <div class="pain-card">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Боль: «Требуют SQL, а у меня Excel»</div>
+        <div class="solution-link"><span>🎯 Решение — Модуль 1</span><br>SQL & Базы данных: научитесь писать JOIN, оконные функции и подзапросы за 4 недели.</div>
+      </div>
+      <div class="pain-card">
+        <div class="card-icon">⛔</div>
+        <div class="card-title">Боль: «Зарплата застыла, нужны данные»</div>
+        <div class="solution-link"><span>🎯 Решение — Модуль 3 + Карьерный центр</span><br>BI-дашборды и A/B тесты дают +80% к доходу, центр карьеры помогает получить оффер.</div>
+      </div>
+      <div class="pain-card">
+        <div class="card-icon">🧩</div>
+        <div class="card-title">Боль: «Куча курсов, а портфолио нет»</div>
+        <div class="solution-link"><span>🎯 Решение — Итоговый проект</span><br>Анализ реального датасета компании-партнера: готовый кейс в GitHub и Tableau Public.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 4: ВЫГОДЫ (НЕ ФИЧИ) -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Что изменится в вашей жизни после курса</h2>
+    <div class="grid-auto">
+      <div class="benefit-card"><div class="benefit-highlight">+80%</div><div class="card-title">Рост дохода</div><div class="card-desc">Выпускники увеличивают зарплату в среднем на 80%. Junior-аналитик зарабатывает от 120 000 ₽.</div></div>
+      <div class="benefit-card"><div class="benefit-highlight">🚀 Престиж</div><div class="card-title">Смена профессии</div><div class="card-desc">Из любой сферы — в IT. Станьте специалистом, которого ищут Ozon, Тинькофф, Сбер.</div></div>
+      <div class="benefit-card"><div class="benefit-highlight">🤝 5+ офферов</div><div class="card-title">Топ-собеседования</div><div class="card-desc">Резюме и портфолио, подготовленное с нами, привлекает в среднем 5 приглашений.</div></div>
+      <div class="benefit-card"><div class="benefit-highlight">🌟 Закрытый клуб</div><div class="card-title">Сообщество профессионалов</div><div class="card-desc">Пожизненный доступ в чат выпускников, реферальные программы и нетворкинг с senior-ами.</div></div>
+      <div class="benefit-card"><div class="benefit-highlight">📜 Диплом</div><div class="card-title">Официальный документ</div><div class="card-desc">Диплом гос. образца даёт отсрочку от армии и преимущество при поступлении в магистратуру.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 5: ПРОГРАММА ОБУЧЕНИЯ -->
+<div class="section-container" id="programSection">
+  <div class="section-inner">
+    <h2 class="section-title">Программа: только конкретные навыки</h2>
+    <div class="grid-auto">
+      <div class="module-card">
+        <div class="card-icon">🗄️</div>
+        <div class="card-title">SQL & Базы данных</div>
+        <div class="module-hours">80 часов | 6 недели</div>
+        <div class="card-desc">Научитесь писать сложные запросы с JOIN, оконными функциями, подзапросами и оптимизировать БД.</div>
+        <div class="skills-tags"><span class="skill-tag">SELECT с JOIN</span><span class="skill-tag">Оконные функции</span><span class="skill-tag">Подзапросы</span><span class="skill-tag">PostgreSQL</span></div>
+      </div>
+      <div class="module-card">
+        <div class="card-icon">🐍</div>
+        <div class="card-title">Python для аналитики</div>
+        <div class="module-hours">100 часов | 8 недель</div>
+        <div class="card-desc">Pandas, NumPy, визуализация Matplotlib/Seaborn, EDA и автоматизация отчётов.</div>
+        <div class="skills-tags"><span class="skill-tag">Pandas/NumPy</span><span class="skill-tag">Matplotlib/Seaborn</span><span class="skill-tag">EDA</span><span class="skill-tag">Lambda</span></div>
+      </div>
+      <div class="module-card">
+        <div class="card-icon">📊</div>
+        <div class="card-title">BI & Дашборды</div>
+        <div class="module-hours">60 часов | 4 недели</div>
+        <div class="card-desc">Строить дашборды в Tableau и Power BI, расчёт метрик DAX, подключение к базам данных.</div>
+        <div class="skills-tags"><span class="skill-tag">Tableau Public</span><span class="skill-tag">Power BI</span><span class="skill-tag">DAX</span><span class="skill-tag">Фильтры</span></div>
+      </div>
+      <div class="module-card">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Статистика & А/В тесты</div>
+        <div class="module-hours">40 часов | 3 недели</div>
+        <div class="card-desc">Проверка гипотез, доверительные интервалы, дизайн A/B эксперимента для бизнес-решений.</div>
+        <div class="skills-tags"><span class="skill-tag">p-value</span><span class="skill-tag">A/B тесты</span><span class="skill-tag">Выборки</span><span class="skill-tag">Распределения</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 6: ЭКСПЕРТЫ-ПРЕПОДАВАТЕЛИ -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Преподаватели — действующие эксперты рынка</h2>
+    <div class="grid-auto">
+      <div class="expert-card">
+        <div class="expert-photo">АМ</div>
+        <div class="card-title">Алексей Миронов</div>
+        <div class="expert-title">Team Lead аналитики в Яндекс.Маркет</div>
+        <div class="card-desc">Руководит отделом из 12 аналитиков. Ежедневно пилит SQL и дашборды для маркетплейса.</div>
+        <div class="expert-achievement">🏆 За 2024 год помог трудоустроиться 48 своим студентам в Ozon, Wildberries и Сбер.</div>
+      </div>
+      <div class="expert-card">
+        <div class="expert-photo">ЕК</div>
+        <div class="card-title">Екатерина Кравцова</div>
+        <div class="expert-title">Head of BI в Т-Банке</div>
+        <div class="card-desc">Построила BI-систему с нуля для 500+ сотрудников. Эксперт по Tableau и Power BI.</div>
+        <div class="expert-achievement">📊 Её студенты выигрывали кейс-чемпионаты по визуализации данных и получали офферы до выпуска.</div>
+      </div>
+      <div class="expert-card">
+        <div class="expert-photo">ДС</div>
+        <div class="card-title">Дмитрий Соколов</div>
+        <div class="expert-title">Senior Data Scientist, ex-Сбер</div>
+        <div class="card-desc">Пишет на Python 9 лет, автор курсов по аналитике с аудиторией 50 000+ учеников.</div>
+        <div class="expert-achievement">🔥 Гарантирует, что каждый студент напишет свой первый pandas-проект и защитит его перед IT-лидами.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 7: ОТЗЫВЫ (ДО + ДЕЙСТВИЯ + РЕЗУЛЬТАТ) -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Реальные истории выпускников</h2>
+    <div class="grid-auto">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-before">🔴 До: Менеджер по продажам, з/п 55 000 ₽</div>
+        <div class="card-desc">«Прошла модули SQL и Tableau, защитила дашборд по продажам. Карьерный центр помог упаковать резюме.»</div>
+        <div class="testimonial-result">✅ После: Младший аналитик в X5 Group, з/п 135 000 ₽ (+145%)</div>
+        <div class="testimonial-author" style="margin-top:8px; font-weight:600;">— Мария Ф., выпуск 2024</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-before">🔴 До: Экономист, без опыта в IT</div>
+        <div class="card-desc">«Python и A/B тесты дали мне уверенность. За 2 месяца после курса получил 3 оффера.»</div>
+        <div class="testimonial-result">✅ После: Аналитик данных в Т-Банке, оклад 190 000 ₽, джуниор → мидл за полгода</div>
+        <div class="testimonial-author" style="margin-top:8px; font-weight:600;">— Андрей К.</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-before">🔴 До: Студент, хаотично учил pandas по YouTube</div>
+        <div class="card-desc">«Итоговый проект — анализ оттока клиентов — заметил HR в Skyeng. Пригласили на стажировку.»</div>
+        <div class="testimonial-result">✅ После: Оффер на full-time, удаленка, запустили его проект в продуктив</div>
+        <div class="testimonial-author" style="margin-top:8px; font-weight:600;">— Елизавета П.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 8: ТАРИФЫ (С ВЫДЕЛЕННЫМ ОПТИМАЛЬНЫМ) -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Выберите свой формат</h2>
+    <div class="grid-auto">
+      <div class="price-card">
+        <div class="price-name">Стандарт</div>
+        <div class="price-value">29 900 ₽ <span style="font-size:0.9rem;">/мес</span></div>
+        <ul class="price-features"><li>✅ Доступ к лекциям 24/7</li><li>✅ ДЗ с проверкой</li><li>✅ Чат с кураторами</li><li>❌ Наставник-эксперт</li></ul>
+        <button class="price-btn" data-plan="Стандарт">Выбрать</button>
+      </div>
+      <div class="price-card popular">
+        <div class="price-name">🔷 Профи</div>
+        <div class="price-value">49 900 ₽ <span style="font-size:0.9rem;">/мес или в рассрочку</span></div>
+        <ul class="price-features"><li>✅ Всё из Стандарта</li><li>✅ Персональный ментор</li><li>✅ 2 консультации с экспертом</li><li>✅ Карьерный коучинг + стажировка</li></ul>
+        <button class="price-btn" data-plan="Профи">Выбрать 🔥 (самый популярный)</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Корпоративный</div>
+        <div class="price-value">по запросу</div>
+        <ul class="price-features"><li>✅ Обучение команды</li><li>✅ Кастомные кейсы</li><li>✅ Скидка от 5 человек</li></ul>
+        <button class="price-btn" data-plan="Корпоративный">Узнать цену</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 9: ГАРАНТИИ -->
+<div class="section-container">
+  <div class="section-inner">
+    <h2 class="section-title">Мы отвечаем за результат</h2>
+    <div class="grid-auto">
+      <div class="guarantee-card"><div class="guarantee-icon">💰</div><div class="card-title">Возврат денег 30 дней</div><div class="card-desc">Если в первый месяц обучения поймёте, что курс не подходит — вернём 100% без лишних вопросов.</div></div>
+      <div class="guarantee-card"><div class="guarantee-icon">🔄</div><div class="card-title">Бесплатное перепрохождение</div><div class="card-desc">Не сдали экзамен с первого раза? Проходите курс заново бесплатно до получения результата.</div></div>
+      <div class="guarantee-card"><div class="guarantee-icon">🤝</div><div class="card-title">Гарантия собеседований</div><div class="card-desc">При выполнении всех ДЗ вы получите минимум 3 приглашения на собеседование от компаний-партнёров.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- БЛОК 10: ФИНАЛЬНЫЙ CTA (СРОЧНОСТЬ + ГАРАНТИЯ) -->
+<div class="final-cta">
+  <div class="form-inner">
+    <h3>🎯 Осталось 12 мест на ближайший поток</h3>
+    <p style="margin-top: 10px; opacity: 0.9;">Запишитесь сегодня и получите бесплатный карьерный трек «Как получить оффер за 2 месяца» (ценность 15 000 ₽)</p>
+    <div class="form-group">
+      <input type="text" id="finalName" placeholder="Ваше имя">
+      <input type="tel" id="finalPhone" placeholder="Телефон">
+      <button id="finalSubmitBtn">Записаться на курс →</button>
+    </div>
+    <p style="font-size:12px; margin-top: 20px;">Нажимая, вы соглашаетесь с политикой обработки данных. Гарантия возврата 30 дней.</p>
+  </div>
+</div>
+
+<!-- БЛОК 11: ФУТЕР -->
+<div class="footer">
+  <p>© И-ti в курсе — Лицензия на образовательную деятельность № Л035-01298-77/00123456. Курс профессиональной переподготовки «Аналитик данных».</p>
+  <p style="margin-top: 12px;">
+    📍 Ст-ца Ленинградская, ул. Красная, д. 51 | 📞 +7 (495) 123-45-67 | ✉️ itivkurse@mail.ru
+  </p>
+  <p style="margin-top: 12px;">
+    <a href="#" target="_blank">Политика конфиденциальности</a> | 
+    <a href="#" target="_blank">Обработка персональных данных</a> | 
+    <a href="#" target="_blank">Договор-оферта</a>
+  </p>
+</div>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal">
+  <div class="modal-card">
+    <h3 id="modalTitle">Запись на курс "Аналитик данных"</h3>
+    <input type="text" id="modalName" placeholder="Имя">
+    <input type="email" id="modalEmail" placeholder="Email">
+    <input type="tel" id="modalPhone" placeholder="Телефон">
+    <button id="modalSubmitBtn" style="background:#1E3A5F; color:white; width:100%; padding:14px; border-radius:40px; cursor:pointer;">Отправить заявку</button>
+    <button class="close-modal">Закрыть</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('logoArea').addEventListener('click', () => window.location.reload());
+  const modal = document.getElementById('modal');
+  function showModal(plan = null) {
+    const modalTitle = document.getElementById('modalTitle');
+    if (plan) modalTitle.innerHTML = `Запись на тариф «${plan}» — Аналитик данных`;
+    else modalTitle.innerHTML = 'Запись на курс "Аналитик данных"';
+    modal.style.display = 'flex';
+  }
+  function hideModal() { modal.style.display = 'none'; }
+  document.querySelector('.close-modal').addEventListener('click', hideModal);
+  window.addEventListener('click', e => { if(e.target === modal) hideModal(); });
+  document.getElementById('headerCtaBtn').addEventListener('click', () => showModal());
+  document.getElementById('heroEnrollBtn').addEventListener('click', () => showModal());
+  document.querySelectorAll('.price-btn').forEach(btn => btn.addEventListener('click', (e) => showModal(btn.getAttribute('data-plan'))));
+  document.getElementById('scrollProgramBtn').addEventListener('click', () => document.getElementById('programSection').scrollIntoView({ behavior: 'smooth' }));
+  document.getElementById('modalSubmitBtn').addEventListener('click', () => {
+    const name = document.getElementById('modalName').value.trim();
+    if(!name) { alert('Введите имя'); return; }
+    alert(`Спасибо, ${name}! Менеджер свяжется с вами в течение 15 минут.`);
+    hideModal();
+    document.getElementById('modalName').value = '';
+    document.getElementById('modalEmail').value = '';
+    document.getElementById('modalPhone').value = '';
+  });
+  document.getElementById('finalSubmitBtn').addEventListener('click', () => {
+    const name = document.getElementById('finalName').value.trim();
+    const phone = document.getElementById('finalPhone').value.trim();
+    if(!name || !phone) { alert('Введите имя и телефон'); return; }
+    alert(`${name}, вы успешно записаны! Мы отправили доступ к бесплатному уроку на WhatsApp. Специалист перезвонит для выбора потока.`);
+    document.getElementById('finalName').value = '';
+    document.getElementById('finalPhone').value = '';
+  });
+</script>
+</body>
+</html>
